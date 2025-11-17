@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Great Imagen - Presentación de Inversión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Estilo General: Fondo negro/gris oscuro, acentos dorado (#D4AF37) y rojo (#DC143C) */
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Roboto', sans-serif;
+            background-color: #121212;
+            color: #FFFFFF;
+            overflow: hidden;
+        }
+        .slideshow-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .slide {
+            width: 100%;
+            height: 100%;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .slide.active {
+            display: flex;
+            opacity: 1;
+        }
+        h1, h2 {
+            font-family: 'Montserrat', sans-serif;
+            color: #D4AF37;
+            margin: 0 0 20px;
+        }
+        h1 { font-size: 3em; text-align: center; }
+        h2 { font-size: 2.5em; }
+        ul, ol {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            margin: 10px 0;
+            font-size: 1.2em;
+            position: relative;
+            padding-left: 20px;
+        }
+        li:before {
+            content: "→";
+            color: #DC143C;
+            position: absolute;
+            left: 0;
+        }
+        table {
+            border-collapse: collapse;
+            width: 80%;
+            margin: 20px 0;
+            font-size: 1em;
+        }
+        th, td {
+            border: 1px solid #D4AF37;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #1E1E1E;
+            color: #D4AF37;
+        }
+        .highlighted {
+            background-color: #DC143C;
+            color: #FFFFFF;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .timeline {
+            display: flex;
+            justify-content: space-around;
+            width: 90%;
+            margin: 20px 0;
+        }
+        .timeline-item {
+            text-align: center;
+            flex: 1;
+        }
+        .timeline-item i {
+            font-size: 2em;
+            color: #D4AF37;
+            margin-bottom: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            width: 80%;
+        }
+        .columns {
+            display: flex;
+            justify-content: space-around;
+            width: 90%;
+        }
+        .column {
+            flex: 1;
+            margin: 0 20px;
+        }
+        .column.green { color: #4CAF50; }
+        .column.orange { color: #FF9800; }
+        .balance {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+        }
+        .balance i { font-size: 3em; color: #4CAF50; }
+        .cta-button {
+            background-color: #DC143C;
+            color: #FFF;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.5em;
+            cursor: pointer;
+            margin: 10px;
+        }
+        /* Navegación */
+        .nav-arrow {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: #D4AF37;
+            border: none;
+            font-size: 2em;
+            padding: 10px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .prev { left: 20px; }
+        .next { right: 20px; }
+        /* Animaciones */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide.active * { animation: fadeInUp 0.5s ease; }
+        /* Imágenes placeholder */
+        .hero-image {
+            width: 100%;
+            height: 40%;
+            background: url('https://source.unsplash.com/1920x1080/?digital,influencer,luxury') no-repeat center/cover;
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="slideshow-container">
+        <!-- Slide 1 -->
+        <section class="slide active" id="slide1">
+            <div class="hero-image"></div>
+            <h1>Great Imagen: Revoluciona la Gestión de Talentos en OnlyFans</h1>
+            <h2>Captación, Crecimiento y Monetización Digital – Oportunidad de Inversión con ROI Explosivo</h2>
+           
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide" id="slide2">
+            <h1>El Mercado que Nos Impulsa</h1>
+            <div class="columns">
+                <ul>
+                    <li>Agencia élite: Gestión de imagen digital en OnlyFans y redes sociales.</li>
+                    <li>Enfoque clave: Captación de talentos, + suscriptores y optimización de ingresos.</li>
+                    <li>Bajo perfil: Imagen corporativa discreta para modelos e influencers.</li>
+                </ul>
+            </div>
+            <div class="highlighted">OnlyFans: 315M usuarios globales – ¡Mercado en boom post-pandemia!</div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide" id="slide3">
+            <h1>Estructura Blindada: Legalidad al 100%</h1>
+            <div class="columns">
+                <div class="column">
+                    <ul>
+                        <li>Contratos exclusivos: Solo imagen y fan pages – Sin responsabilidad en contenido.</li>
+                        <li>Pagos centralizados: Manejo con repartición 70/30 (modelo/empresa).</li>
+                    </ul>
+                </div>
+                <div class="column">
+                    <ul>
+                        <li>Asesoría integral: Cumplimiento GDPR, derechos de imagen y plataformas.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="highlighted">Riesgo Mínimo: Todo via abogados – ¡Protege cada dólar invertido!</div>
+            <div class="timeline">
+                <div class="timeline-item"><i class="fas fa-file-contract"></i><p>Contrato</p></div>
+                <div class="timeline-item"><i class="fas fa-cogs"></i><p>Gestión</p></div>
+                <div class="timeline-item"><i class="fas fa-lock"></i><p>Pagos Seguros</p></div>
+            </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide" id="slide4">
+            <h1>Pasos Probados: De la Idea al Dominio</h1>
+            <div class="timeline">
+                <div class="timeline-item"><i class="fas fa-search"></i><p>1. Análisis Externo: Mercado OnlyFans ($1,500-2,000 avg./modelo).</p></div>
+                <div class="timeline-item"><i class="fas fa-cog"></i><p>2. Análisis Interno: Clasificación talentos por potencial.</p></div>
+                <div class="timeline-item"><i class="fas fa-lightbulb"></i><p>3. Objetivos: +50% suscriptores en 6 meses.</p></div>
+                <div class="timeline-item"><i class="fas fa-chart-bar"></i><p>4. Competitivo: Diferenciación en discreción y legalidad.</p></div>
+                <div class="timeline-item"><i class="fas fa-check"></i><p>5. Decisiones: Recursos óptimos para escala explosiva.</p></div>
+            </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide" id="slide5">
+            <h1>OnlyFans: El Oro Digital</h1>
+            <table>
+                <tr><th>Métrica</th><th>Datos Clave</th><th>Impacto para Great Imagen</th></tr>
+                <tr><td>Ingresos Avg.</td><td>$1,500 - $2,000/mes</td><td>Base para nuestro 10x</td></tr>
+                <tr><td>Usuarios Totales</td><td>315M globales</td><td>Pool infinito de clientes</td></tr>
+                <tr><td>Modelos Top</td><td>Hasta $100K/mes</td><td>Escalarlas es nuestro juego</td></tr>
+                <tr><td>Segmentación</td><td>Nichos personalizados</td><td>Contenido que vende</td></tr>
+            </table>
+        </section>
+
+        <!-- Slide 6 -->
+        <section class="slide" id="slide6">
+            <h1>Internamente Sólidos: Listos para Escalar</h1>
+            <div class="grid">
+                <div><i class="fas fa-gavel" style="color: #D4AF37; font-size: 2em;"></i><p>Legal: Contratos expertos – Cero exposición.</p></div>
+                <div><i class="fas fa-dollar-sign" style="color: #D4AF37; font-size: 2em;"></i><p>Ingresos Extra: Canales nacionales (Telegram) para diversificar.</p></div>
+                <div><i class="fas fa-image" style="color: #D4AF37; font-size: 2em;"></i><p>Imagen: Cuidado premium – Atrayente y discreta.</p></div>
+                <div><i class="fas fa-star" style="color: #D4AF37; font-size: 2em;"></i><p>Modelos: Clasificación A/B/C por ingresos y engagement.</p></div>
+            </div>
+        </section>
+
+        <!-- Slide 7 -->
+        <section class="slide" id="slide7">
+            <h1>Ganamos Porque Somos Únicos</h1>
+            <div class="highlighted">Objetivo Principal: $441K anuales – ROI >300% en 2 años.</div>
+            <table>
+                <tr><th>Ventaja</th><th>Cómo Lo Hacemos</th><th>Beneficio para Tu Inversión</th></tr>
+                <tr><td>Costos Bajos</td><td>Escala + I+D</td><td>Márgenes 40%+</td></tr>
+                <tr><td>Bajo Perfil</td><td>Gestión discreta</td><td>Riesgo cero</td></tr>
+                <tr><td>Escalabilidad</td><td>Optimización compras/dist.</td><td>Crecimiento exponencial</td></tr>
+            </table>
+        </section>
+
+        <!-- Slide 8 -->
+        <section class="slide" id="slide8">
+            <h1>Equilibrio Real: Lo Bueno y Cómo Lo Superamos</h1>
+            <div class="columns">
+                <div class="column green">
+                    <h3>Ventajas</h3>
+                    <ul>
+                        <li>Planeación interdisciplinaria y comunicación fluida.</li>
+                        <li>Optimización recursos: Prioridades claras.</li>
+                        <li>Visión macro + control futuro.</li>
+                    </ul>
+                </div>
+                <div class="column orange">
+                    <h3>Desventajas (Mitigadas)</h3>
+                    <ul>
+                        <li>Ejecutivos ignoran: Nuestro equipo 24/7 comprometido.</li>
+                        <li>Gastos datos: ROI lo justifica (ver proyecciones).</li>
+                        <li>Predicciones inciertas: Basadas en datos OnlyFans reales.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="balance"><i class="fas fa-balance-scale-left"></i></div>
+        </section>
+
+        <!-- Slide 9 -->
+        <section class="slide" id="slide9">
+            <h1>Números que Convencen: Proyecciones Realistas</h1>
+            <table>
+                <tr><th>Modelo</th><th>Ventas Mensuales (USD)</th><th>Anuales (USD)</th><th>Inversión Inicial</th><th>ROI Año 1</th></tr>
+                <tr><td>Modelo 1</td><td>$8,000</td><td>$96,000</td><td>$20K (marketing)</td><td>480%</td></tr>
+                <tr><td>Modelo 2</td><td>$5,000</td><td>$60,000</td><td>$15K (legal)</td><td>400%</td></tr>
+                <tr><td>Modelo 3</td><td>$2,000</td><td>$24,000</td><td>$10K (contenido)</td><td>240%</td></tr>
+                <tr><td>Modelo 4</td><td>$1,500</td><td>$18,000</td><td>$8K (herramientas)</td><td>225%</td></tr>
+                <tr><td><strong>Total</strong></td><td><strong>$16,500</strong></td><td><strong>$198,000</strong></td><td><strong>$53K</strong></td><td><strong>>300%</strong></td></tr>
+            </table>
+            <p style="text-align: center; font-size: 1.2em;">Total Año 1: ~$441K con escala (tipo cambio ~7 Bs/USD).</p>
+        </section>
+
+        <!-- Slide 10 -->
+        <section class="slide" id="slide10">
+            <h1>Únete a la Revolución – ¡Tu Turno!</h1>
+            <ul>
+                <li>Inversión Mínima: $50K por 20% equity.</li>
+                <li>Próximos Pasos: Reunión esta semana + NDA firmado.</li>
+                <li>Contacto: [Tu Email] | [Teléfono] – ¡Hablemos ya!</li>
+            </ul>
+            <p style="font-size: 1.5em; font-style: italic;">Great Imagen: No un negocio, tu boleto al futuro digital.</p>
+            <button class="cta-button" onclick="alert('¡Agenda tu reunión!')">¡Invirtamos Juntos!</button>
+        </section>
+    </div>
+
+    <!-- Navegación -->
+    <button class="nav-arrow prev" onclick="changeSlide(-1)"><i class="fas fa-chevron-left"></i></button>
+    <button class="nav-arrow next" onclick="changeSlide(1)"><i class="fas fa-chevron-right"></i></button>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (n + totalSlides) % totalSlides;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(n) {
+            showSlide(currentSlide + n);
+        }
+
+        // Teclas: Flechas izquierda/derecha
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+        });
+
+        // Auto-play opcional (comenta si no quieres)
+        // setInterval(() => changeSlide(1), 10000);
+    </script>
+</body>
+</html>
